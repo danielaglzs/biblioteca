@@ -1,0 +1,16 @@
+# Archivos de IntelliJ IDEA
+.idea/
+*.iml
+
+# Archivos generados por Maven y Java
+target/
+*.class
+
+# Credenciales y tokens locales
+token.txt
+credenciales.txt
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

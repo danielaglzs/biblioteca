@@ -32,7 +32,7 @@ public class ClienteApi {
 
     // -> LA LINEA QUE CAMBIAS: la URL de TU api.
     //    En local es localhost. Ya desplegada, aqui va la de Railway.
-    public static final String URL_BASE = "http://localhost:3000";
+    public static final String URL_BASE = "http://localhost:8080";
 
     private final HttpClient cliente = HttpClient.newHttpClient();
 
@@ -64,12 +64,18 @@ public class ClienteApi {
                 ruta = alterna;
             }
         }
+        if (!Files.exists(ruta)) {
+            throw new IOException("No se encontró el archivo: " + nombre);
+        }
+
         return Files.readString(ruta).trim();
     }
 
     public int post(String ruta, String json) throws IOException, InterruptedException {
         String credenciales = leerArchivo("credenciales.txt");
-        String basic = Base64.getEncoder().encodeToString(credenciales.getBytes());
+        String basic = Base64.getEncoder().encodeToString(
+                credenciales.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        );
 
         HttpRequest peticion = HttpRequest.newBuilder()
                 .uri(URI.create(URL_BASE + ruta))

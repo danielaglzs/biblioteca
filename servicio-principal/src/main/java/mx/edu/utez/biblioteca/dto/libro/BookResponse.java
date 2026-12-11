@@ -8,7 +8,7 @@ public record BookResponse(
         Section section,
         Integer yearPublication,
 
-        Long idAuthor,
+        Long authorId,
         String nameAuthor,
         Integer finePerDay
 ) {

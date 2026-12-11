@@ -142,7 +142,7 @@ public class LogicaBot {
             }
 
             StringBuilder respuesta = new StringBuilder();
-            respuesta.append("📚 LIBROS DISPONIBLES\n\n");
+            respuesta.append("📚 LIBROS\n\n");
 
             for (int i = 0; i < libros.length(); i++) {
 
@@ -252,7 +252,7 @@ public class LogicaBot {
             }
 
             StringBuilder respuesta = new StringBuilder();
-            respuesta.append("✍️ AUTORES DISPONIBLES\n\n");
+            respuesta.append("️️✍️ AUTORES\n\n");
 
             for (int i = 0; i < autores.length(); i++) {
 
@@ -319,7 +319,7 @@ public class LogicaBot {
             waitingForAuthor = false;
             waitingForTitle = true;
 
-            return "✅ Autor seleccionado: " + nombreAutor
+            return "Autor seleccionado: " + nombreAutor
                     + "\n\nAhora escribe el título del libro.";
 
         } catch (NumberFormatException e) {
@@ -351,7 +351,7 @@ public class LogicaBot {
         waitingForTitle = false;
         waitingForSection = true;
 
-        return "📖 Título registrado: " + selectedTitle
+        return "Título registrado: " + selectedTitle
                 + "\n\nSelecciona la sección del libro:"
                 + "\n1. Infantil"
                 + "\n2. Literatura"
@@ -381,7 +381,7 @@ public class LogicaBot {
         waitingForSection = false;
         waitingForYear = true;
 
-        return "📚 Sección seleccionada: " + selectedSection
+        return "Sección seleccionada: " + selectedSection
                 + "\n\nAhora escribe el año de publicación del libro.";
     }
 
@@ -523,7 +523,7 @@ public class LogicaBot {
         waitingForAuthorName = false;
         waitingForAuthorNationality = true;
 
-        return "✍️ Nombre registrado: " + selectedAuthorName
+        return "Nombre registrado: " + selectedAuthorName
                 + "\n\nAhora escribe la nacionalidad del autor.";
     }
 
@@ -552,7 +552,7 @@ public class LogicaBot {
                 limpiarRegistro();
 
                 return "¡AUTOR REGISTRADO!\n\n"
-                        + "Nombre: " + name;
+                        + "Nombre: " + name + "\n\nNacionalidad: " + nationality;
             }
 
             return "No se pudo registrar el autor. Código: " + status;
